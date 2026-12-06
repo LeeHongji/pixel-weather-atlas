@@ -296,6 +296,8 @@
 
   CITIES.register({
     landmarks: LMK,
+    alt: "威尼斯",
+    blurb: "A reach of canal under the brick campanile: a Gothic palazzo with its ogee loggia and white merlons, pastel houses with funnel chimneys and a rooftop altana, striped mooring poles, a stepped stone bridge and a gondola gliding through. The canal mirrors whatever stands over it.",
     id: 'venice', name: 'Venice', native: 'Venezia', country: 'Italy', lat: 45.4371, lon: 12.3326,
     note: 'Grand Canal · Gondola · Campanile', birds: 'white',
     skyTint: [120, 176, 190], hazeColor: [220, 214, 200],

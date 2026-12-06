@@ -870,6 +870,8 @@
 
   CITIES.register({
     landmarks: LMK,
+    alt: "香港",
+    blurb: "Victoria Harbour: thin towers stacked with air-conditioners and laundry poles, neon signboards hung over a tram street, ding-ding trams and a red taxi, the Star Ferry shuttling across and a junk with deep-red sails. Neon reflects in the wet street and the harbour.",
     id: 'hongkong', name: 'Hong Kong', native: '香港', country: 'Hong Kong SAR', lat: 22.2934, lon: 114.1694,
     title: 'HONG\nKONG', note: 'Victoria Harbour · Star Ferry · Neon', birds: 'dark',
     skyTint: [150, 186, 196], nightTint: [150, 44, 160], hazeColor: [214, 208, 198], haze: .1,

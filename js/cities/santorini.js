@@ -286,6 +286,8 @@
 
   CITIES.register({
     landmarks: LMK,
+    alt: "圣托里尼",
+    blurb: "Oia on the caldera rim: whitewashed cave houses stacked on pumice terraces above a cliff of red and black lava, the blue-domed church and its bell wall, a windmill turning in the wind, and a donkey on the zigzag stair down to the cove.",
     id: 'santorini', name: 'Santorini', native: 'Σαντορίνη', country: 'Greece', lat: 36.4618, lon: 25.3753,
     note: 'Oia · Blue Domes · Windmill', birds: 'white',
     skyTint: [70, 150, 210], hazeColor: [236, 214, 196],

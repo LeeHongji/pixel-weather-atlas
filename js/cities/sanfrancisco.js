@@ -523,6 +523,8 @@
 
   CITIES.register({
     landmarks: LMK,
+    alt: "旧金山",
+    blurb: "A Golden Gate tower in International Orange with its cables sweeping over the strait, and on the hill a cable car climbing past the Painted Ladies. In its signature fog only the tower top stays clear.",
     id: 'sanfrancisco', name: 'San Francisco', title: 'SAN\nFRANCISCO', native: 'San Francisco', country: 'United States',
     lat: 37.7749, lon: -122.4194, note: 'Golden Gate · Cable Car · Painted Ladies', birds: 'white',
     skyTint: [150, 180, 206], hazeColor: [214, 214, 218],

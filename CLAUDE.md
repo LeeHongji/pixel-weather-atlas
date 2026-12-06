@@ -98,6 +98,8 @@ Copy the shape of `js/cities/venice.js`:
 ```js
 CITIES.register({
   id, name, native, country, lat, lon, note: 'Landmark · Thing · Thing',   // note is printed on the poster
+  alt: '威尼斯', blurb: 'One paragraph for the atlas page: what the scene shows.',
+  landmarks: LMK,                   // see Interaction layer
   title: 'SAN\nFRANCISCO',          // optional: where the big name may break onto two lines
   birds: 'white' | 'dark' | undefined, skyTint: [r,g,b], nightTint, hazeColor, haze: 0..1 (dust/heat haze strength),
   camera: { S, cx, cy, lift, near, far },
@@ -153,5 +155,5 @@ both full formats before calling a city done. Typical bake is ~0.3–1 s; keep i
   (messages with `from:'poster'` are ignored) and reports `{pw:'hover'|'select'|'time', city, format, id|m, from:'poster'}`.
   The atlas relays these between a city's web and phone screens so they move together.
 - URL params: `city, format, sky=signature, wx, t=dawn|noon|dusk|night, m=<minutes>` (an hour chosen in the atlas), `embed`.
-- Asset URLs carry `?v=N`; bump N in `index.html`, `poster.html` and `gallery.js` (`srcOf`) when shipping changes, or
+- Asset URLs carry `?v=N`; bump N in `index.html`, `poster.html` and `gallery.js` (`srcOf`; currently v=3) when shipping changes, or
   browsers (and the iframes, which cache per query string) keep stale scripts.

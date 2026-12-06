@@ -622,6 +622,8 @@
 
   CITIES.register({
     landmarks: LMK,
+    alt: "阿姆斯特丹",
+    blurb: "A gracht lined with leaning canal houses — neck, step, bell and spout gables, hoisting beams, white sash windows — under the Westertoren’s crown; elms, houseboats with roof gardens, a hump-backed bridge full of bicycles, cyclists and a glass-roofed canal boat.",
     id: 'amsterdam', name: 'Amsterdam', native: 'Amsterdam', country: 'Netherlands', lat: 52.3731, lon: 4.8922,
     note: 'Grachten · Gables · Bicycles', birds: 'dark',
     skyTint: [140, 160, 186], hazeColor: [206, 210, 214],

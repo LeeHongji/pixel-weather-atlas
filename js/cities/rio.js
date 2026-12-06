@@ -581,6 +581,8 @@
 
   CITIES.register({
     landmarks: LMK,
+    alt: "里约热内卢",
+    blurb: "Sugarloaf with the bondinho on its cables, Christ on Corcovado, the wave mosaic of the Copacabana promenade, umbrellas, footvolley and breaking surf, towers along Avenida Atlântica and a favela on the hill.",
     id: 'rio', name: 'Rio de Janeiro', title: 'RIO DE\nJANEIRO', native: 'Rio de Janeiro', country: 'Brazil', lat: -22.9068, lon: -43.1729,
     note: 'Sugarloaf · Bondinho · Copacabana', birds: 'white',
     skyTint: [90, 170, 220], hazeColor: [210, 222, 226], haze: .15,

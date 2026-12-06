@@ -534,6 +534,8 @@
 
   CITIES.register({
     landmarks: LMK,
+    alt: "莫斯科",
+    blurb: "Red Square: St Basil’s with every onion dome in its own pattern, the Kremlin wall and the Spasskaya Tower with its clock and ruby star, a skating rink round the New Year tree, and a snow plough when it snows.",
     id: 'moscow', name: 'Moscow', native: 'Москва', country: 'Russia', lat: 55.7525, lon: 37.6231,
     note: "St Basil's · Spasskaya Tower · Red Square", birds: 'dark',
     skyTint: [150, 160, 190], nightTint: [40, 46, 96], hazeColor: [214, 218, 228], haze: .05,

@@ -650,6 +650,8 @@
 
   CITIES.register({
     landmarks: LMK,
+    alt: "开罗",
+    blurb: "The Giza plateau: three pyramids at their true slopes, the Sphinx below its scarp, temples and mastabas, a camel caravan crossing the dunes, and palms, a village and a felucca on the Nile.",
     id: 'cairo', name: 'Cairo', native: 'القاهرة', country: 'Egypt', lat: 29.9792, lon: 31.1342,
     note: 'Giza Pyramids · Sphinx · Felucca', birds: 'dark',
     skyTint: [250, 172, 84], hazeColor: HAZE, haze: .5,

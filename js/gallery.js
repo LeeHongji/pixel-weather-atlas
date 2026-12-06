@@ -2,20 +2,12 @@
 /* gallery.js — the atlas page. One live board, then one spread per city: its landmarks, a small studio
    (weather and hour), and the same scene as a web page and a phone screen that move together. */
 (function () {
-  const COPY = {
-    venice: { zh: '威尼斯', text: 'A reach of canal under the brick campanile: a Gothic palazzo with its ogee loggia and white merlons, pastel houses with funnel chimneys and a rooftop altana, striped mooring poles, a stepped stone bridge and a gondola gliding through. The canal mirrors whatever stands over it.' },
-    santorini: { zh: '圣托里尼', text: 'Oia on the caldera rim: whitewashed cave houses stacked on pumice terraces above a cliff of red and black lava, the blue-domed church and its bell wall, a windmill turning in the wind, and a donkey on the zigzag stair down to the cove.' },
-    kyoto: { zh: '京都', text: 'Higashiyama: the five-storey Yasaka Pagoda over the stepped stone lanes of Sannenzaka and Ninenzaka, machiya with lattice fronts, noren and paper lanterns, a moss garden with a stone lantern, a rickshaw and strollers in kimono. The maples follow the season.' },
-    cairo: { zh: '开罗', text: 'The Giza plateau: three pyramids at their true slopes, the Sphinx below its scarp, temples and mastabas, a camel caravan crossing the dunes, and palms, a village and a felucca on the Nile.' },
-    amsterdam: { zh: '阿姆斯特丹', text: 'A gracht lined with leaning canal houses — neck, step, bell and spout gables, hoisting beams, white sash windows — under the Westertoren’s crown; elms, houseboats with roof gardens, a hump-backed bridge full of bicycles, cyclists and a glass-roofed canal boat.' },
-    rio: { zh: '里约热内卢', text: 'Sugarloaf with the bondinho on its cables, Christ on Corcovado, the wave mosaic of the Copacabana promenade, umbrellas, footvolley and breaking surf, towers along Avenida Atlântica and a favela on the hill.' },
-    sanfrancisco: { zh: '旧金山', text: 'A Golden Gate tower in International Orange with its cables sweeping over the strait, and on the hill a cable car climbing past the Painted Ladies. In its signature fog only the tower top stays clear.' },
-    hongkong: { zh: '香港', text: 'Victoria Harbour: thin towers stacked with air-conditioners and laundry poles, neon signboards hung over a tram street, ding-ding trams and a red taxi, the Star Ferry shuttling across and a junk with deep-red sails. Neon reflects in the wet street and the harbour.' },
-    moscow: { zh: '莫斯科', text: 'Red Square: St Basil’s with every onion dome in its own pattern, the Kremlin wall and the Spasskaya Tower with its clock and ruby star, a skating rink round the New Year tree, and a snow plough when it snows.' },
-  };
   const list = CITIES.list();
   const $ = id => document.getElementById(id);
   const pad = n => String(n).padStart(2, '0');
+  const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
+  const word = WORDS[list.length] || String(list.length);
+  for (const el of document.querySelectorAll('[data-count]')) el.textContent = el.dataset.count === 'lower' ? word.toLowerCase() : el.dataset.count === 'range' ? 'No. 01–' + pad(list.length) : word;
   const hm = m => pad(Math.floor((((m % 1440) + 1440) % 1440) / 60)) + ':' + pad(Math.floor((((m % 1440) + 1440) % 1440) % 60));
   const ll = (v, p, n) => Math.abs(v).toFixed(2) + '°' + (v >= 0 ? p : n);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -70,10 +62,10 @@
   const state = {};
   const srcOf = (c, f) => {
     const s = state[c.id] || {};
-    return 'poster.html?city=' + c.id + '&format=' + f + '&embed=1&v=2' + (mode === 'signature' ? '&sky=signature' : '') + (s.wx ? '&wx=' + s.wx : '') + (s.m != null ? '&m=' + Math.round(s.m) : '');
+    return 'poster.html?city=' + c.id + '&format=' + f + '&embed=1&v=3' + (mode === 'signature' ? '&sky=signature' : '') + (s.wx ? '&wx=' + s.wx : '') + (s.m != null ? '&m=' + Math.round(s.m) : '');
   };
   $('cities').innerHTML = list.map((c, k) => {
-    const copy = COPY[c.id] || { zh: '', text: '' }, lms = c.landmarks || [];
+    const copy = { zh: c.alt || '', text: c.blurb || '' }, lms = c.landmarks || [];
     state[c.id] = { wx: null, m: null, sel: null };
     return '<section class="city" id="' + c.id + '" data-city="' + c.id + '">' +
       '<header class="head"><span class="no">' + pad(k + 1) + '</span><h2>' + esc(c.name) + '<span class="native">' + esc(c.native && c.native !== c.name ? c.native : '') + (copy.zh && copy.zh !== c.native ? ' ' + esc(copy.zh) : '') + '</span></h2>' +

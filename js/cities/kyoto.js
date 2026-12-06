@@ -716,6 +716,8 @@
 
   CITIES.register({
     landmarks: LMK,
+    alt: "京都",
+    blurb: "Higashiyama: the five-storey Yasaka Pagoda over the stepped stone lanes of Sannenzaka and Ninenzaka, machiya with lattice fronts, noren and paper lanterns, a moss garden with a stone lantern, a rickshaw and strollers in kimono. The maples follow the season.",
     id: 'kyoto', name: 'Kyoto', native: '京都', country: 'Japan', lat: 35.0037, lon: 135.7788,
     note: 'Yasaka Pagoda · Machiya · Momiji', birds: 'dark',
     skyTint: [214, 150, 110], hazeColor: [236, 208, 170], haze: .12,
