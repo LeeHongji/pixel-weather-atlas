@@ -7,6 +7,7 @@
   const pad = n => String(n).padStart(2, '0');
   const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
   const word = WORDS[list.length] || String(list.length);
+  for (const el of document.querySelectorAll('[data-plural]')) el.textContent = list.length === 1 ? 'city' : 'cities';
   for (const el of document.querySelectorAll('[data-count]')) el.textContent = el.dataset.count === 'lower' ? word.toLowerCase() : el.dataset.count === 'range' ? 'No. 01–' + pad(list.length) : word;
   const hm = m => pad(Math.floor((((m % 1440) + 1440) % 1440) / 60)) + ':' + pad(Math.floor((((m % 1440) + 1440) % 1440) % 60));
   const ll = (v, p, n) => Math.abs(v).toFixed(2) + '°' + (v >= 0 ? p : n);
@@ -62,7 +63,7 @@
   const state = {};
   const srcOf = (c, f) => {
     const s = state[c.id] || {};
-    return 'poster.html?city=' + c.id + '&format=' + f + '&embed=1&v=3' + (mode === 'signature' ? '&sky=signature' : '') + (s.wx ? '&wx=' + s.wx : '') + (s.m != null ? '&m=' + Math.round(s.m) : '');
+    return 'poster.html?city=' + c.id + '&format=' + f + '&embed=1&v=4' + (mode === 'signature' ? '&sky=signature' : '') + (s.wx ? '&wx=' + s.wx : '') + (s.m != null ? '&m=' + Math.round(s.m) : '');
   };
   $('cities').innerHTML = list.map((c, k) => {
     const copy = { zh: c.alt || '', text: c.blurb || '' }, lms = c.landmarks || [];
