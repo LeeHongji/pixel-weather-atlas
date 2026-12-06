@@ -183,12 +183,12 @@ var KIT = (function () {
   // a round-crowned tree; sway: the crown is redrawn every frame with a small wind offset
   function tree(x, y, o = {}) {
     const sc = o.scale || 1, set = LEAF_SETS[o.leaves || 'summer'], seed = o.seed || 0, bark = o.bark || [88, 70, 58];
-    const h = (o.h || 2.4) * sc;
-    capsule([x, y, 0], [x + .15 * sc, y, h], .2 * sc, .12 * sc, bark, 'rough');
-    capsule([x + .1 * sc, y, h * .7], [x - .7 * sc, y - .3 * sc, h + .7 * sc], .1 * sc, .07 * sc, bark, 'rough');
-    capsule([x + .1 * sc, y, h * .75], [x + .8 * sc, y + .4 * sc, h + .8 * sc], .1 * sc, .07 * sc, bark, 'rough');
+    const h = (o.h || 2.4) * sc, z0 = o.z || 0; // o.z: the ground height it stands on
+    capsule([x, y, z0], [x + .15 * sc, y, z0 + h], .2 * sc, .12 * sc, bark, 'rough');
+    capsule([x + .1 * sc, y, z0 + h * .7], [x - .7 * sc, y - .3 * sc, z0 + h + .7 * sc], .1 * sc, .07 * sc, bark, 'rough');
+    capsule([x + .1 * sc, y, z0 + h * .75], [x + .8 * sc, y + .4 * sc, z0 + h + .8 * sc], .1 * sc, .07 * sc, bark, 'rough');
     if (o.bare) return;
-    const count = o.count || 140, spread = (o.spread || 1.35) * sc, cz = h + .9 * sc;
+    const count = o.count || 140, spread = (o.spread || 1.35) * sc, cz = z0 + h + .9 * sc;
     for (let n = 0; n < count; n++) {
       const kk = n + seed * 1000, a = hash(kk, 7) * 6.283, t = hash(kk, 8) * 2 - 1, d = Math.cbrt(hash(kk, 9)) * spread;
       const flat = Math.sqrt(1 - t * t), rx = Math.cos(a) * flat * d, ry = Math.sin(a) * flat * d, rz = t * d * (o.tall || .8);
@@ -198,31 +198,31 @@ var KIT = (function () {
     }
   }
   // a tall narrow cypress / poplar
-  function cypress(x, y, h = 4, r = .55, color = [52, 78, 56], seed = 0) {
-    capsule([x, y, 0], [x, y, .5], .1, .09, [80, 64, 52]);
+  function cypress(x, y, h = 4, r = .55, color = [52, 78, 56], seed = 0, z0 = 0) {
+    capsule([x, y, z0], [x, y, z0 + .5], .1, .09, [80, 64, 52]);
     for (let n = 0; n < 70; n++) {
-      const t = hash(n + seed, 3), z = .4 + t * h, rr = r * Math.sin(Math.min(1, (1 - t) * 1.25 + .05) * Math.PI * .5) * (t < .1 ? .8 : 1);
+      const t = hash(n + seed, 3), z = z0 + .4 + t * h, rr = r * Math.sin(Math.min(1, (1 - t) * 1.25 + .05) * Math.PI * .5) * (t < .1 ? .8 : 1);
       const a = hash(n + seed, 4) * 6.283;
       captureCluster(() => sphere(x + Math.cos(a) * rr * .5, y + Math.sin(a) * rr * .5, z, rr * (.6 + hash(n, 5) * .4), hash(n, 6) > .7 ? [86, 112, 72] : color, 'leaf'), x, y, z, n + seed);
     }
   }
   // a fir: stacked drooping tiers
-  function fir(x, y, h = 4.5, r = 1.4, color = [40, 74, 58], seed = 0) {
-    capsule([x, y, 0], [x, y, .8], .16, .12, [84, 62, 50]);
+  function fir(x, y, h = 4.5, r = 1.4, color = [40, 74, 58], seed = 0, z0 = 0) {
+    capsule([x, y, z0], [x, y, z0 + .8], .16, .12, [84, 62, 50]);
     const tiers = 6;
     for (let t = 0; t < tiers; t++) {
-      const z0 = .6 + t * (h - .8) / tiers, rr = r * (1 - t / tiers) + .15;
+      const zt = z0 + .6 + t * (h - .8) / tiers, rr = r * (1 - t / tiers) + .15;
       for (let n = 0; n < 26; n++) {
         const a = n / 26 * 6.283 + t, d = rr * (.4 + hash(n, t + seed) * .6);
-        captureCluster(() => sphere(x + Math.cos(a) * d, y + Math.sin(a) * d, z0 + (rr - d) * .5, .22 + hash(n + seed, t) * .1, hash(n, t * 3) > .7 ? [76, 108, 76] : color, 'leaf'), x, y, z0, n + t * 31 + seed);
+        captureCluster(() => sphere(x + Math.cos(a) * d, y + Math.sin(a) * d, zt + (rr - d) * .5, .22 + hash(n + seed, t) * .1, hash(n, t * 3) > .7 ? [76, 108, 76] : color, 'leaf'), x, y, zt, n + t * 31 + seed);
       }
     }
-    sphere(x, y, h, .14, color, 'leaf');
+    sphere(x, y, z0 + h, .14, color, 'leaf');
   }
   // a palm: a curved ringed trunk and arching fronds of small leaflets (the fronds sway)
   function palm(x, y, o = {}) {
-    const h = o.h || 4.2, lean = o.lean || [.6, .2], seed = o.seed || 0;
-    const pt = t => [x + lean[0] * t * t, y + lean[1] * t * t, h * t];
+    const h = o.h || 4.2, lean = o.lean || [.6, .2], seed = o.seed || 0, z0 = o.z || 0;
+    const pt = t => [x + lean[0] * t * t, y + lean[1] * t * t, z0 + h * t];
     for (let k = 0; k < 24; k++) {
       const a = pt(k / 24), b = pt((k + 1) / 24);
       capsule(a, b, .16 - k * .002, .15 - k * .002, (k % 3 === 0) ? [104, 84, 66] : [138, 112, 86], 'solid');
@@ -243,17 +243,17 @@ var KIT = (function () {
     }
     sphere(top[0], top[1], top[2] + .2, .28, [96, 78, 56], 'solid');
   }
-  function bush(x, y, r = .6, color = [70, 108, 64], seed = 0, flowers = null) {
+  function bush(x, y, r = .6, color = [70, 108, 64], seed = 0, flowers = null, z0 = 0) {
     for (let n = 0; n < 18; n++) {
       const a = hash(n, seed) * 6.283, d = hash(n, seed + 1) * r * .7;
       const fl = flowers && hash(n, seed + 7) > .6;
-      sphere(x + Math.cos(a) * d, y + Math.sin(a) * d, r * .55 + hash(n, seed + 2) * r * .4, r * (.35 + hash(n, seed + 3) * .25), fl ? flowers : color, 'leaf');
+      sphere(x + Math.cos(a) * d, y + Math.sin(a) * d, z0 + r * .55 + hash(n, seed + 2) * r * .4, r * (.35 + hash(n, seed + 3) * .25), fl ? flowers : color, 'leaf');
     }
   }
-  function rock(x, y, r = .8, color = [196, 190, 176], seed = 0) {
+  function rock(x, y, r = .8, color = [196, 190, 176], seed = 0, z0 = 0) {
     for (let n = 0; n < 5; n++) {
       const a = hash(n, seed) * 6.283, d = hash(n, seed + 1) * r * .5;
-      sphere(x + Math.cos(a) * d, y + Math.sin(a) * d, r * .35, r * (.45 + hash(n, seed + 2) * .3), color, 'rough');
+      sphere(x + Math.cos(a) * d, y + Math.sin(a) * d, z0 + r * .35, r * (.45 + hash(n, seed + 2) * .3), color, 'rough');
     }
   }
 

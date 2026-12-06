@@ -293,6 +293,8 @@ var PX = (function () {
   function terrain(o) {
     const s = step() * (o.coarse || 1), e = .02;
     const skirt = o.skirt, skirtRamp = skirt && ramp(skirt.color || [120, 92, 70]);
+    // paint may tag a sample (PX.curTag); every sample starts from the caller's tag, the skirt is never tagged
+    const tag0 = curTag;
     for (let x = o.x0; x <= o.x1; x += s) for (let y = o.y0; y <= o.y1; y += s) {
       if (!o.inside(x, y)) continue;
       const z = o.h(x, y);
@@ -300,11 +302,12 @@ var PX = (function () {
       const nl = Math.hypot(gx, gy, 1), nx = -gx / nl, ny = -gy / nl, nz = 1 / nl;
       project(x, y, z);
       const ix = P.sx | 0, iy = P.sy | 0;
-      TK.k = o.k != null ? o.k : K.GROUND;
+      TK.k = o.k != null ? o.k : K.GROUND; curTag = tag0;
       const c = o.paint(x, y, z, nx, ny, nz, ix, iy);
       if (c) plot(x, y, z, c, nz > .55 ? F.GROUND : F.ROUND, TK.k);
       if (skirt && (!o.inside(x + s * 2, y) || !o.inside(x, y + s * 2))) {
         const right = !o.inside(x + s * 2, y), bottom = skirt.bottom != null ? skirt.bottom : -2.4;
+        curTag = 0;
         for (let zz = z - s; zz >= bottom; zz -= s) {
           const depth = (z - zz) / (z - bottom + .01);
           const strata = noise(x * .9 + y * .9, zz * 3.2) * 1.2 + (hash(Math.floor(zz * 6), Math.floor((x + y) * 4)) - .5) * .6;
@@ -316,6 +319,7 @@ var PX = (function () {
         }
       }
     }
+    curTag = tag0;
   }
 
   /* ---------- emitters: windows, lamps and signs that light up after dark ---------- */

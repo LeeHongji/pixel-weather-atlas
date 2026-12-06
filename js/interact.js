@@ -204,5 +204,5 @@ var INTERACT = (function () {
 
   function reset() { S.hover = S.ext = S.selected = 0; S.ripples.length = 0; S.birds.length = 0; S.sparks.length = 0; }
 
-  return { S, on, attach, pick, select, ripple, scatter, overlay, reset };
+  return { S, on, attach, pick, select, ripple, scatter, spark, burstOutline, overlay, reset };
 })();
