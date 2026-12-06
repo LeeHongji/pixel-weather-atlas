@@ -1,6 +1,6 @@
 # Pixel Weather Atlas — project notes
 
-Nine cities, each a live-weather pixel poster in two sizes (web 16:9, phone 390×844), plus a gallery (`index.html`).
+Eighteen cities, each a live-weather pixel poster in two sizes (web 16:9, phone 390×844), plus a gallery (`index.html`).
 Style reference: Amir Mushich's *Lo-Fi Weather* poster (weather.amirmushich.com). We learned its technique
 (software isometric rasterizer, hue-shifted ramps, ordered dither, depth-buffer edges, poster recoloured by the sky)
 and wrote our own engine. **Do not copy code from the reference**; do not build its cities (Mostar, London,
@@ -46,7 +46,7 @@ helper the kit lacks, write it inside your city file. If you find an engine bug,
 ## Colour
 - Never hand-pick per-pixel RGB for surfaces. Give a base colour `[r,g,b]`; the engine builds a 5-step ramp
   (0 deep violet shade … 3 base … 4 warm light) and dithers between steps with a 4×4 Bayer matrix.
-- Level model: top ≈ 3.4, +y face ≈ 2.35, +x face ≈ 1.2. Textures add offsets (−1…+1) to the level.
+- Level model: top ≈ 3.4, +y face ≈ 2.35, +x face ≈ 1.55 (all mid-step, so flat faces do not dither into a checkerboard). Textures add offsets (−1…+1) to the level.
 - `PX.tone(ramp, L, ix, iy)` picks a dithered colour for ground painters; `PX.rgb(r,g,b)` packs exact colours
   (use for hairlines, tiny details, sprites).
 - Pick base colours mid-bright (the ramp makes the shadows). Distinct material = distinct base colour.
@@ -112,7 +112,7 @@ CITIES.register({
 ```
 - Everything in `life()` is drawn every frame: keep it light (a few boats, cars, cable cars, sails, flags, birds,
   a crowd of 8–16). Use `Math.floor(t * fps)` for hand-animated stepping.
-- Add your file's `<script>` tag? Already present in `poster.html` for all nine ids.
+- Add your file's `<script>` tag? Already present in `index.html` and `poster.html` for every id in `ORDER`.
 
 ## Quality bar
 - The landmark must be recognisable at a glance in silhouette and colour (pagoda tiers, onion-dome stripes, bridge
@@ -131,7 +131,7 @@ Shots are serialised by a lock (one Chrome at a time), so calls may wait. Consol
 Write outputs under `.shots/<city>-*.png` and look at them with the Read tool. Look at the zoomed scene and at
 both full formats before calling a city done. Typical bake is ~0.3–1 s; keep it under ~1.5 s.
 
-## Engine notes learned while building the nine cities
+## Engine notes learned while building the cities
 - Snow settles on F.UP / F.GROUND pixels and on anything of kind K.ROOF (gable/hip roofs are tagged K.ROOF automatically),
   and on the tops of swaying crowns. Draw static trees if they must hold a lot of snow.
 - Light pools only reach surfaces at or below their lamp, so a lantern under an eave no longer lights the roof.
@@ -139,15 +139,26 @@ both full formats before calling a city done. Typical bake is ~0.3–1 s; keep i
 - Swaying crowns: `PX.capture = []; sphere(...); KIT.leaves.push({ pix: PX.capture, x, y, z, k }); PX.capture = null;`
   is the supported pattern (the capture holds 4 numbers per pixel; never build it by hand).
 - Things drawn in `life()` are not in the baked water mirror; mirror moving boats yourself if it matters (see hongkong.js).
-- KIT.tree/palm/bush stand at z = 0; on hills write a local copy rooted at the terrain height (see sanfrancisco.js).
+- Plants stand on raised ground: `tree(x, y, { z })`, `palm(x, y, { z })`, and a last argument `z0` for `cypress`, `fir`,
+  `bush`, `rock` (all default 0).
+- `PX.setBaking(false)` … `PX.setBaking(true)` inside `build()`: what is drawn in between casts no shadow (Paris's
+  lattice braces).
+- Floodlit landmarks: emitters flatten a surface to one colour and lamp pools are faint on tall walls, so tall
+  landmarks are relit in `overlay()` from `RENDER.bPix` over their `RENDER.bTag` pixels, by `WX.V.lamps`
+  (barcelona.js, havana.js, marrakech.js).
+- Phones show only the middle two thirds of the scene canvas; keep the story inside that band.
 
 ## Interaction layer (v2)
 - Every pixel carries a landmark tag (`PX.tag`, 0 = none). Cities declare `landmarks` (the `LMK` array at the top of
   each city file: id, name, local name, stat, one-line fact) and draw each landmark inside `tagged('id', fn)` — or set
   `PX.curTag = tagOf('id')` around longer stretches, resetting it to 0 after. Moving landmarks (gondola, cable cars,
   trams, ferry, camels) are tagged in `life()` the same way. Terrain features can be tagged from inside a terrain
-  `paint` function by setting `PX.curTag` per sample (Santorini's caldera and stair).
-- Optional `react(id)` on a city runs when a landmark is clicked (Venice's pigeons, Santorini's windmill gust).
+  `paint` function by setting `PX.curTag` per sample (Santorini's caldera and stair); each sample starts from the tag
+  the caller had, the soil skirt is never tagged, and the caller's tag is restored after `terrain()`.
+- Optional `react(id)` on a city runs when a landmark is clicked (Venice's pigeons, Santorini's windmill gust). Effects it
+  can call, at a screen pixel from `PX.project(x, y, z)` → `PX.P.sx/sy`: `INTERACT.scatter(ix, iy)` (birds take off),
+  `INTERACT.ripple(ix, iy)` (rings on water), `INTERACT.spark(ix, iy, n, [r, g, b])` (twinkles). For longer effects set a
+  flag or timer in `react` and draw it in `life()`.
 - `INTERACT` handles the pointer on the scene canvas: hover → outline + `on.hover`; click → window/lamp toggles
   (`RENDER.emitOverride`), landmark select (`on.select`, marching-ants outline, sparks), water ripples, birds scatter;
   a sideways drag scrubs the hour (`WX.S.scrubM`), or pans in Explore mode.
@@ -155,5 +166,5 @@ both full formats before calling a city done. Typical bake is ~0.3–1 s; keep i
   (messages with `from:'poster'` are ignored) and reports `{pw:'hover'|'select'|'time', city, format, id|m, from:'poster'}`.
   The atlas relays these between a city's web and phone screens so they move together.
 - URL params: `city, format, sky=signature, wx, t=dawn|noon|dusk|night, m=<minutes>` (an hour chosen in the atlas), `embed`.
-- Asset URLs carry `?v=N`; bump N in `index.html`, `poster.html` and `gallery.js` (`srcOf`; currently v=4) when shipping changes, or
+- Asset URLs carry `?v=N`; bump N in `index.html`, `poster.html` and `gallery.js` (`srcOf`; currently v=5) when shipping changes, or
   browsers (and the iframes, which cache per query string) keep stale scripts.

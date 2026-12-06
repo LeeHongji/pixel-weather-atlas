@@ -5,7 +5,7 @@
   const list = CITIES.list();
   const $ = id => document.getElementById(id);
   const pad = n => String(n).padStart(2, '0');
-  const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
+  const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen', 'Twenty'];
   const word = WORDS[list.length] || String(list.length);
   for (const el of document.querySelectorAll('[data-plural]')) el.textContent = list.length === 1 ? 'city' : 'cities';
   for (const el of document.querySelectorAll('[data-count]')) el.textContent = el.dataset.count === 'lower' ? word.toLowerCase() : el.dataset.count === 'range' ? 'No. 01–' + pad(list.length) : word;
@@ -27,9 +27,12 @@
   }
 
   /* ---------- the board: one request for all nine cities ---------- */
+  $('board').classList.toggle('two', list.length > 10);
+  $('board').style.setProperty('--rows', Math.ceil(list.length / 2)); // two columns read top to bottom: 01–09, then 10–18
   $('board').innerHTML = list.map((c, k) =>
     '<li><a href="#' + c.id + '" data-city="' + c.id + '"><span class="n">' + pad(k + 1) + '</span><span class="c"><b>' + esc(c.name) + '</b><i>' + esc(c.native && c.native !== c.name ? c.native : c.country) + '</i></span>' +
     '<span class="t">—</span><span class="w">' + ICONS.svg(ICONS.forCode(c.signature.code), 16) + '</span><span class="d">' + Math.round(c.signature.temp) + '°</span></a></li>').join('');
+  { const rows = Math.ceil(list.length / 2), li = document.querySelectorAll('#board li'); li.forEach((el, k) => el.classList.toggle('last-row', k === rows - 1 || k === li.length - 1)); }
   const board = { data: null };
   async function loadBoard() {
     const key = 'pw:board';
@@ -63,7 +66,7 @@
   const state = {};
   const srcOf = (c, f) => {
     const s = state[c.id] || {};
-    return 'poster.html?city=' + c.id + '&format=' + f + '&embed=1&v=4' + (mode === 'signature' ? '&sky=signature' : '') + (s.wx ? '&wx=' + s.wx : '') + (s.m != null ? '&m=' + Math.round(s.m) : '');
+    return 'poster.html?city=' + c.id + '&format=' + f + '&embed=1&v=5' + (mode === 'signature' ? '&sky=signature' : '') + (s.wx ? '&wx=' + s.wx : '') + (s.m != null ? '&m=' + Math.round(s.m) : '');
   };
   $('cities').innerHTML = list.map((c, k) => {
     const copy = { zh: c.alt || '', text: c.blurb || '' }, lms = c.landmarks || [];

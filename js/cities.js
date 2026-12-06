@@ -4,7 +4,7 @@
    how it looks under its most typical weather (signature), a camera, build() for the static
    diorama and life() for what moves. */
 var CITIES = (function () {
-  const ORDER = ['venice', 'santorini', 'kyoto', 'cairo', 'amsterdam', 'rio', 'sanfrancisco', 'hongkong', 'moscow'];
+  const ORDER = ['venice', 'santorini', 'kyoto', 'cairo', 'amsterdam', 'rio', 'sanfrancisco', 'hongkong', 'moscow', 'paris', 'beijing', 'havana', 'istanbul', 'chongqing', 'lisbon', 'marrakech', 'bangkok', 'barcelona'];
   const all = {};
   function register(c) {
     c.camera = Object.assign({ S: 9, cx: 0, cy: 0, lift: 0 }, c.camera || {});
