@@ -66,7 +66,7 @@
   const state = {};
   const srcOf = (c, f) => {
     const s = state[c.id] || {};
-    return 'poster.html?city=' + c.id + '&format=' + f + '&embed=1&v=5' + (mode === 'signature' ? '&sky=signature' : '') + (s.wx ? '&wx=' + s.wx : '') + (s.m != null ? '&m=' + Math.round(s.m) : '');
+    return 'poster.html?city=' + c.id + '&format=' + f + '&embed=1&v=6' + (mode === 'signature' ? '&sky=signature' : '') + (s.wx ? '&wx=' + s.wx : '') + (s.m != null ? '&m=' + Math.round(s.m) : '');
   };
   $('cities').innerHTML = list.map((c, k) => {
     const copy = { zh: c.alt || '', text: c.blurb || '' }, lms = c.landmarks || [];
@@ -79,8 +79,8 @@
       '<div class="play"><div class="row"><span class="lab">Sky</span><div class="chips">' + WXC.map(([key, icon, label]) => '<button title="' + label + '" aria-label="' + label + '"' + (key ? ' data-wx="' + key + '"' : '') + ' aria-pressed="' + (key ? 'false' : 'true') + '">' + ICONS.svg(icon, 14) + '</button>').join('') + '</div></div>' +
       '<div class="row"><span class="lab">Hour</span><div class="time"><input type="range" min="0" max="1439" step="5" value="' + c.signature.m + '" aria-label="Hour in ' + esc(c.name) + '"><output>—</output><button class="now" disabled>Now</button></div></div></div>' +
       '<a class="open" href="poster.html?city=' + c.id + '&format=web">Open in the studio ↗</a></div></div>' +
-      '<div class="frame web"><div class="chrome"><i></i><i></i><i></i><span class="url">pixelweather.app/' + c.id + '</span></div><div class="screen"><iframe title="' + esc(c.name) + ' — web poster" data-format="web" width="1440" height="810"></iframe></div><div class="cap"><span>Web · 16:9</span><span>1440 × 810</span></div></div>' +
-      '<div class="frame phone"><div class="shell"><div class="screen"><div class="island"></div><iframe title="' + esc(c.name) + ' — phone poster" data-format="phone" width="390" height="844"></iframe></div></div><div class="cap"><span>Phone</span><span>390 × 844</span></div></div>' +
+      '<div class="frame web"><div class="chrome"><i></i><i></i><i></i><a class="url" href="poster.html?city=' + c.id + '&amp;format=web" target="_blank" rel="noopener" title="Open the web poster">poster.html?city=' + c.id + '</a></div><div class="screen"><iframe title="' + esc(c.name) + ' — web poster" data-format="web" width="1440" height="810"></iframe></div></div>' +
+      '<div class="frame phone"><div class="shell"><div class="screen"><div class="island"></div><iframe title="' + esc(c.name) + ' — phone poster" data-format="phone" width="390" height="844"></iframe></div></div></div>' +
       '</div></section>';
   }).join('');
 

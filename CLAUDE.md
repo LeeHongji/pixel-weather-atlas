@@ -166,5 +166,5 @@ both full formats before calling a city done. Typical bake is ~0.3–1 s; keep i
   (messages with `from:'poster'` are ignored) and reports `{pw:'hover'|'select'|'time', city, format, id|m, from:'poster'}`.
   The atlas relays these between a city's web and phone screens so they move together.
 - URL params: `city, format, sky=signature, wx, t=dawn|noon|dusk|night, m=<minutes>` (an hour chosen in the atlas), `embed`.
-- Asset URLs carry `?v=N`; bump N in `index.html`, `poster.html` and `gallery.js` (`srcOf`; currently v=5) when shipping changes, or
+- Asset URLs carry `?v=N`; bump N in `index.html`, `poster.html` and `gallery.js` (`srcOf`; currently v=6) when shipping changes, or
   browsers (and the iframes, which cache per query string) keep stale scripts.
